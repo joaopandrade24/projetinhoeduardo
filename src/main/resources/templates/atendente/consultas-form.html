@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendar Consulta</title>
+</head>
+<body>
+    <h1>Agendar Nova Consulta</h1>
+    <form th:action="@{/atendente/consultas/salvar}" th:object="${consulta}" method="post">
+        
+        <label>Paciente:</label>
+        <select th:field="*{paciente.cpf}" required>
+            <option value="">Selecione um Paciente</option>
+            <option th:each="p : ${pacientes}" th:value="${p.cpf}" th:text="${p.nome}"></option>
+        </select><br><br>
+
+        <label>Médico:</label>
+        <select th:field="*{medico.crm}" required>
+            <option value="">Selecione um Médico</option>
+            <option th:each="m : ${medicos}" th:value="${m.crm}" th:text="${m.nome}"></option>
+        </select><br><br>
+
+        <label>Data e Hora:</label>
+        <input type="text" th:field="*{dataHora}" placeholder="Ex: 15/10/2026 14:00" required><br><br>
+
+        <label>Previsão de Retorno:</label>
+        <input type="text" th:field="*{dataHoraVolta}"><br><br>
+
+        <label>Observação:</label>
+        <input type="text" th:field="*{observacao}"><br><br>
+
+        <button type="submit">Agendar</button>
+    </form>
+    <br>
+    <a th:href="@{/atendente/consultas}">Cancelar e Voltar</a>
+</body>
+</html>

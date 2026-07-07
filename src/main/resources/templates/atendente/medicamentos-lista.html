@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Medicamentos</title>
+</head>
+<body>
+    <h1>Medicamentos</h1>
+    <a th:href="@{/atendente/medicamentos/novo}">Novo Medicamento</a>
+    <br><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Dosagem</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="med : ${medicamentos}">
+                <td th:text="${med.codigo}"></td>
+                <td th:text="${med.nome}"></td>
+                <td th:text="${med.dosagem}"></td>
+                <td th:text="${med.tipoDosagem}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a th:href="@{/atendente/painel}">Voltar ao Painel</a>
+</body>
+</html>

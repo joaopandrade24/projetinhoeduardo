@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico de Consultas</title>
+</head>
+<body>
+    <h1>Histórico de Consultas Realizadas</h1>
+    <p>Médico(a): <strong th:text="${medico.nome}"></strong></p>
+    <hr>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Paciente</th>
+                <th>Data/Hora</th>
+                <th>Observações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${consultasRealizadas}">
+                <td th:text="${c.codigo}"></td>
+                <td th:text="${c.paciente.nome}"></td>
+                <td th:text="${c.dataHora}"></td>
+                <td th:text="${c.observacao}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/medico/dashboard}">Voltar ao Painel</a>
+</body>
+</html>

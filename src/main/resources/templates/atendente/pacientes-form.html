@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Paciente</title>
+</head>
+<body>
+    <h1>Cadastrar Novo Paciente</h1>
+    <form th:action="@{/atendente/pacientes/salvar}" th:object="${paciente}" method="post">
+        <label>CPF:</label>
+        <input type="text" th:field="*{cpf}" required><br><br>
+
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required><br><br>
+
+        <label>Endereço:</label>
+        <input type="text" th:field="*{endereco}"><br><br>
+
+        <label>Contato:</label>
+        <input type="text" th:field="*{contato}"><br><br>
+
+        <label>Plano de Saúde:</label>
+        <input type="text" th:field="*{planoSaude}"><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+    <br>
+    <a th:href="@{/atendente/pacientes}">Cancelar e Voltar</a>
+</body>
+</html>

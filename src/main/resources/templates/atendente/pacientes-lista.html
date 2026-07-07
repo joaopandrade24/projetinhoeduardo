@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Pacientes</title>
+</head>
+<body>
+    <h1>Pacientes</h1>
+    <a th:href="@{/atendente/pacientes/novo}">Novo Paciente</a>
+    <br><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>CPF</th>
+                <th>Nome</th>
+                <th>Contato</th>
+                <th>Plano de Saúde</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${pacientes}">
+                <td th:text="${p.cpf}"></td>
+                <td th:text="${p.nome}"></td>
+                <td th:text="${p.contato}"></td>
+                <td th:text="${p.planoSaude}"></td>
+                <td>
+                    <a th:href="@{/atendente/pacientes/excluir/{cpf}(cpf=${p.cpf})}">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a th:href="@{/atendente/painel}">Voltar ao Painel</a>
+</body>
+</html>
